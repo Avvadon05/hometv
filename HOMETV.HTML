@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои Проекты</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --glass: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --accent: #00f5ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0a2e, #1a0033, #2a0044);
+      min-height: 100vh;
+      color: white;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .background {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 245, 255, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(180, 0, 255, 0.18) 0%, transparent 50%);
+      z-index: -1;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, var(--accent), #ff00cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.35rem;
+      opacity: 0.85;
+      max-width: 620px;
+    }
+
+    /* ========== Карточки проектов ========== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      width: 100%;
+      margin-bottom: 80px;
+    }
+
+    .project-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 28px;
+      border: 1px solid var(--glass-border);
+      padding: 32px 28px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      height: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px) scale(1.04);
+      box-shadow: 0 25px 50px -12px rgba(0, 245, 255, 0.35);
+      border-color: rgba(0, 245, 255, 0.5);
+    }
+
+    .project-icon {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, #00f5ff, #ff00cc);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+    }
+
+    .project-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 14px;
+    }
+
+    .project-card p {
+      opacity: 0.82;
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.1);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 16px;
+      }
+      .projects {
+        gap: 22px;
+      }
+      .project-card {
+        padding: 28px 24px;
+      }
+      .telegram-btn {
+        padding: 16px 40px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  
+  <div class="container">
+    <header>
+      <h1>Проекты</h1>
+      <p class="subtitle">Полезные ссылки</p>
+    </header>
+
+    <div class="projects">
+
+      <!-- === Карточка 1 === -->
+      <a href="https://cramebot.ru" target="_blank" class="project-card">
+        <div class="project-icon">🤖</div>
+        <h3>CRAMEBOT</h3>
+        <p>Современная платформа для продажи цифровых товаров и платных подписок в телеграм</p>
+        <div class="tags">
+          <span class="tag">Telegram</span>
+          <span class="tag">Монетизация</span>
+          <span class="tag">Полезное</span>
+        </div>
+      </a>
+
+      <!-- === Карточка 2 === -->
+      <a href="https://c6tz.short.gy/telegramsliv3" target="_blank" class="project-card">
+        <div class="project-icon">🔞</div>
+        <h3>HOME TV</h3>
+        <p>Сливы домашнего порно без цензуры 18+</p>
+        <div class="tags">
+          <span class="tag">Для взрослых</span>
+          <span class="tag">Telegram</span>
+          <span class="tag">18+</span>
+        </div>
+      </a>
+
+      <!-- === Карточка 3 === -->
+      <a href="https://t.me/aiplumsrebot" target="_blank" class="project-card">
+        <div class="project-icon">👱🏻‍♀️</div>
+        <h3>AI PLUMSC</h3>
+        <p>Оживи фотографию со своей подругой или знаменитостью 18+</p>
+        <div class="tags">
+          <span class="tag">Раздеватор</span>
+          <span class="tag">Для зврослых 18+</span>
+          <span class="tag">Telegram</span>
+        </div>
+      </a>
+
+    </div>
+
+    
+    <footer>
+      © 2026 • Все права защищены
+    </footer>
+  </div>
+</body>
+</html>
